@@ -22,6 +22,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from 
 import { SELLER, TONES } from '@/data/catalog'
 import { vendorById } from '@/lib/selectors'
 import { cn, initials } from '@/lib/utils'
+import { useToShip } from '@/store/seller'
 
 import { LogoMark } from './Logo'
 
@@ -67,6 +68,7 @@ function BadgeTag({ badge }: { badge: Badge }) {
 
 function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
   const { pathname, hash } = useLocation()
+  const toShip = useToShip()
   const row = 'flex h-10 w-full items-center gap-3 rounded-lg px-3 text-[13.5px] font-semibold transition-colors'
 
   const item = (n: NavItem): ReactNode => {
@@ -75,7 +77,8 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
       <>
         <n.icon aria-hidden="true" className={cn('size-[18px]', n.icon === Star && 'fill-current stroke-0')} />
         {n.label}
-        {n.badge && <BadgeTag badge={n.badge} />}
+        {/* The Orders count follows "Mark packed" on the dashboard. */}
+        {n.label === 'Orders' ? toShip > 0 && <BadgeTag badge={{ text: String(toShip), tone: 'red' }} /> : n.badge && <BadgeTag badge={n.badge} />}
       </>
     )
     const cls = cn(row, on ? 'bg-surface text-ink' : 'text-night-text hover:bg-night-2 hover:text-white')

@@ -1,54 +1,77 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
+import { SELLER } from '@/data/catalog'
+
+/** Numbers are null while the field is empty. */
 export interface DraftVariant {
-  id: string
-  name: string
-  price: number
-  stock: number
-  sku: string
+  size: string
+  price: number | null
+  stock: number | null
 }
 
 export interface ProductDraft {
   name: string
   aisle: string
-  sub: string
+  category: string
+  brand: string
   description: string
-  price: number | null
-  was: number | null
-  stock: number | null
-  sku: string
-  /** Image paths in display order; the first is the cover. */
+  tags: string[]
+  /** Image paths or data URLs in display order; the first is the cover. */
   photos: string[]
+  hasSizes: boolean
   variants: DraftVariant[]
-  fresh: boolean
+  /** Price and stock when the product has no sizes. */
+  price: number | null
+  stock: number | null
+  was: number | null
+  weight: string
+  showInAisle: boolean
   cashOnDelivery: boolean
+  promo: boolean
 }
 
-export const EMPTY_DRAFT: ProductDraft = {
-  name: '',
+/** The add-product form starts from the reference's example listing. */
+export const SAMPLE_DRAFT: ProductDraft = {
+  name: 'Roasted Jaffna curry powder',
   aisle: 'groceries',
-  sub: '',
-  description: '',
-  price: null,
+  category: 'Spices & curry powders',
+  brand: 'Kandy Spice Co.',
+  description:
+    'A dark, smoky Jaffna-style blend. Coriander, cumin, fennel and dried red chilli, dry-roasted separately and ground in small batches.',
+  tags: ['curry powder', 'jaffna', 'roasted', 'hot'],
+  photos: ['/images/products/curry.jpg', '/images/products/chilli.jpg', '/images/scenes/spice-roasting.jpg'],
+  hasSizes: true,
+  variants: [
+    { size: '100 g', price: 360, stock: 140 },
+    { size: '250 g', price: 790, stock: 96 },
+    { size: '500 g', price: 1450, stock: 40 },
+  ],
+  price: 360,
+  stock: 140,
   was: null,
-  stock: null,
-  sku: '',
-  photos: [],
-  variants: [],
-  fresh: false,
+  weight: '0.3 kg',
+  showInAisle: true,
   cashOnDelivery: true,
+  promo: false,
 }
 
 interface SellerState {
-  /** Order ids marked as packed. */
+  /** Orders-to-ship ids marked packed. */
   packed: string[]
-  /** Stock overrides by product name or id. */
+  /** Stock counts after "Update stock", by low-stock row name. */
   stock: Record<string, number>
+  /** Replies to reviews, by review id. */
+  replies: Record<string, string>
   draft: ProductDraft
+  /** ISO time of the last save, null if never saved. */
+  draftSavedAt: string | null
+  published: boolean
   markPacked: (orderIds: string[]) => void
-  setStock: (key: string, qty: number) => void
-  updateDraft: (patch: Partial<ProductDraft>) => void
+  setStock: (updates: Record<string, number>) => void
+  reply: (reviewId: string, text: string) => void
+  saveDraft: (draft: ProductDraft) => void
+  publish: (draft: ProductDraft) => void
   resetDraft: () => void
 }
 
@@ -57,12 +80,28 @@ export const useSeller = create<SellerState>()(
     (set) => ({
       packed: [],
       stock: {},
-      draft: EMPTY_DRAFT,
+      replies: {},
+      draft: SAMPLE_DRAFT,
+      draftSavedAt: null,
+      published: false,
       markPacked: (ids) => set((s) => ({ packed: [...new Set([...s.packed, ...ids])] })),
-      setStock: (key, qty) => set((s) => ({ stock: { ...s.stock, [key]: Math.max(0, Math.round(qty)) } })),
-      updateDraft: (patch) => set((s) => ({ draft: { ...s.draft, ...patch } })),
-      resetDraft: () => set({ draft: EMPTY_DRAFT }),
+      setStock: (updates) => set((s) => ({ stock: { ...s.stock, ...updates } })),
+      reply: (id, text) => set((s) => ({ replies: { ...s.replies, [id]: text } })),
+      saveDraft: (draft) => set({ draft, draftSavedAt: new Date().toISOString() }),
+      publish: (draft) => set({ draft, draftSavedAt: new Date().toISOString(), published: true }),
+      resetDraft: () => set({ draft: SAMPLE_DRAFT, draftSavedAt: null, published: false }),
     }),
-    { name: 'pola-seller', version: 1 },
+    {
+      name: 'pola-seller',
+      version: 2,
+      // v1 had a different draft shape; keep packed orders, start the draft again.
+      migrate: (old) => {
+        const o = (old ?? {}) as Partial<SellerState>
+        return { packed: o.packed ?? [], stock: {}, replies: {}, draft: SAMPLE_DRAFT, draftSavedAt: null, published: false } as unknown as SellerState
+      },
+    },
   ),
 )
+
+/** Orders still waiting to be packed for today's pickup. */
+export const useToShip = () => useSeller((s) => Math.max(0, SELLER.toShip - s.packed.length))
