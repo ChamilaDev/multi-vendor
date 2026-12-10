@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Outlet, ScrollRestoration } from 'react-router-dom'
 
 import { CheckoutHeader } from './CheckoutHeader'
+import type { CheckoutStep } from './checkout-step'
 import { ScrollToTop } from './ScrollToTop'
 import { SellerSidebar, SellerTopBar } from './SellerSidebar'
 import { SiteFooter } from './SiteFooter'
@@ -35,11 +37,12 @@ export function ShopLayout() {
 
 /** Checkout: logo, steps and "Secure checkout" only. */
 export function CheckoutLayout() {
+  const [step, setStep] = useState<CheckoutStep>(2)
   return (
     <div className="flex min-h-dvh flex-col">
-      <CheckoutHeader />
+      <CheckoutHeader step={step} />
       <main id="main" className="flex-1">
-        <Outlet />
+        <Outlet context={setStep} />
       </main>
     </div>
   )
