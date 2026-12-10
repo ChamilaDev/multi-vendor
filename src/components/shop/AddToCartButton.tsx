@@ -15,28 +15,34 @@ interface QtyStepperProps {
   label?: string
   /** 54px tall, radius 12 (product page). */
   big?: boolean
+  /** Green (in cart) or outline (choosing a quantity before adding). */
+  tone?: 'green' | 'outline'
   /** Focus the + button when it mounts (after "Add" was pressed). */
   autoFocus?: boolean
   className?: string
 }
 
 /** Green − qty + pill. */
-export function QtyStepper({ qty, onDec, onInc, label, big = false, autoFocus, className }: QtyStepperProps) {
+export function QtyStepper({ qty, onDec, onInc, label, big = false, tone = 'green', autoFocus, className }: QtyStepperProps) {
+  const outline = tone === 'outline'
   const btn = cn(
-    'grid cursor-pointer place-items-center text-white transition-colors hover:bg-white/12 focus-visible:outline-white focus-visible:-outline-offset-4',
-    big ? 'size-[54px] rounded-xl' : 'h-[38px] w-[34px] rounded-full',
+    'grid cursor-pointer place-items-center transition-colors focus-visible:-outline-offset-4 disabled:cursor-not-allowed disabled:opacity-35',
+    outline ? 'text-ink hover:bg-sunken' : 'text-white hover:bg-white/12 focus-visible:outline-white',
+    big ? (outline ? 'h-[51px] w-[50px] rounded-[10px]' : 'size-[54px] rounded-xl') : 'h-[38px] w-[34px] rounded-full',
   )
   return (
     <span
       role="group"
       aria-label={label ? `Quantity of ${label}` : 'Quantity'}
       className={cn(
-        'inline-flex items-center bg-green text-sm font-bold text-white',
-        big ? 'h-[54px] rounded-xl' : 'h-[38px] rounded-full shadow-[0_6px_16px_rgb(31_106_70/0.3)]',
+        'inline-flex items-center text-sm font-bold',
+        outline ? 'border-[1.5px] border-line-2 bg-surface text-ink' : 'bg-green text-white',
+        big ? 'h-[54px] rounded-xl' : 'h-[38px] rounded-full',
+        !big && !outline && 'shadow-[0_6px_16px_rgb(31_106_70/0.3)]',
         className,
       )}
     >
-      <button type="button" aria-label="Remove one" onClick={onDec} className={btn}>
+      <button type="button" aria-label="Remove one" onClick={onDec} disabled={outline && qty <= 1} className={btn}>
         <Minus aria-hidden="true" className="size-3.5" />
       </button>
       <span aria-live="polite" className={cn('min-w-[18px] text-center tabular-nums', big && 'min-w-8 text-base')}>

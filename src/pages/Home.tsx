@@ -1,5 +1,5 @@
 import { ArrowRight, Banknote, Package, ShieldCheck, Store, Truck, Undo2, type LucideIcon } from 'lucide-react'
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -7,6 +7,7 @@ import { AisleTile } from '@/components/shop/AisleTile'
 import { Countdown } from '@/components/shop/Countdown'
 import { Marquee } from '@/components/shop/Marquee'
 import { ProductCard } from '@/components/shop/ProductCard'
+import { ProductGrid } from '@/components/shop/ProductGrid'
 import { ProductImage } from '@/components/shop/ProductImage'
 import { ShopCard } from '@/components/shop/ShopCard'
 import { VendorDot } from '@/components/shop/VendorBadge'
@@ -45,28 +46,6 @@ function TextLink({ to, children }: { to: string; children: ReactNode }) {
       {children}
       <ArrowRight aria-hidden="true" className="size-4" />
     </Link>
-  )
-}
-
-/** Product grid whose cards animate in, out and into place when the filter changes. */
-function AnimatedGrid({ items, className }: { items: Product[]; className?: string }) {
-  return (
-    <motion.ul layout className={cn('grid grid-cols-2 gap-x-[18px] gap-y-5', className)}>
-      <AnimatePresence mode="popLayout" initial={false}>
-        {items.map((p) => (
-          <motion.li
-            key={p.id}
-            layout
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.94 }}
-            transition={{ duration: 0.3, ease }}
-          >
-            <ProductCard product={p} />
-          </motion.li>
-        ))}
-      </AnimatePresence>
-    </motion.ul>
   )
 }
 
@@ -284,7 +263,7 @@ function Fresh() {
               ))}
             </div>
           </div>
-          <AnimatedGrid items={items} className="md:grid-cols-3 lg:grid-cols-4" />
+          <ProductGrid items={items} className="md:grid-cols-3 lg:grid-cols-4" />
         </div>
       </div>
     </Reveal>
@@ -397,7 +376,7 @@ function Picked() {
         title="Because you bought tea and serum"
         action={<Segmented aria-label="Filter picks" value={tab} onValueChange={setTab} options={REC_TABS} className="max-w-full overflow-x-auto" />}
       />
-      <AnimatedGrid items={items} className="md:grid-cols-3 lg:grid-cols-5" />
+      <ProductGrid items={items} className="md:grid-cols-3 lg:grid-cols-5" />
     </Reveal>
   )
 }
