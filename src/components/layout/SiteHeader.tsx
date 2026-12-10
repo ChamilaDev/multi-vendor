@@ -267,11 +267,12 @@ export function SiteHeader({ defaultMegaOpen = false }: SiteHeaderProps) {
             <Menu aria-hidden="true" className="size-4" />
             All aisles
           </button>
-          {NAV_AISLES.map((a) => (
+          {NAV_AISLES.map((a, i) => (
             <NavLink
               key={a.id}
               to={`/aisle/${a.id}`}
-              className={({ isActive }) => cn(navItem, isActive ? 'bg-ink text-white' : 'text-ink-2 hover:bg-sunken hover:text-ink')}
+              // The last two links only fit from 1280px.
+              className={({ isActive }) => cn(navItem, i >= 7 && 'hidden xl:inline-flex', isActive ? 'bg-ink text-white' : 'text-ink-2 hover:bg-sunken hover:text-ink')}
             >
               {a.label}
             </NavLink>

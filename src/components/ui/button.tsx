@@ -5,7 +5,7 @@ import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 // DESIGN.md: 44px radius 10 (sm 34/8, lg 54/12). Press scale .97.
-const buttonVariants = cva(
+const buttonCva = cva(
   "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 border-[1.5px] border-transparent font-semibold whitespace-nowrap transition-[background-color,border-color,color,transform] duration-200 select-none active:scale-[.97] disabled:pointer-events-none disabled:opacity-45 aria-invalid:border-red [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-[1.7] [&_svg:not([class*='size-'])]:size-[18px]",
   {
     variants: {
@@ -31,6 +31,9 @@ const buttonVariants = cva(
   }
 )
 
+/** Button classes, conflict-merged (so the variant's border colour beats the base border-transparent). */
+const buttonVariants = (props?: Parameters<typeof buttonCva>[0]) => cn(buttonCva(props))
+
 function Button({
   className,
   variant = "ink",
@@ -39,7 +42,7 @@ function Button({
   type,
   ...props
 }: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
+  VariantProps<typeof buttonCva> & {
     asChild?: boolean
   }) {
   const Comp = asChild ? Slot.Root : "button"
@@ -50,7 +53,7 @@ function Button({
       data-variant={variant}
       data-size={size}
       type={asChild ? type : (type ?? "button")}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={buttonVariants({ variant, size, className })}
       {...props}
     />
   )
