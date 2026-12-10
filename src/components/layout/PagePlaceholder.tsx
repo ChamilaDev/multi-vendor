@@ -16,6 +16,7 @@ const ROUTES = [
   { to: '/seller', label: 'Seller · Dashboard' },
   { to: '/seller/products/new', label: 'Seller · Add product' },
   { to: '/credits', label: 'Credits' },
+  { to: '/kit', label: 'Kit' },
 ]
 
 /** Temporary stand-in for a page that has not been built yet. */
@@ -32,7 +33,7 @@ export function PagePlaceholder({
   children?: ReactNode
 }) {
   return (
-    <main className="mx-auto w-full max-w-[1320px] px-5 py-16 md:px-10 md:py-24">
+    <div className="wrap py-16 md:py-24">
       <motion.div initial="hidden" animate="show" variants={rise} className="max-w-2xl">
         <p className="mono-label flex items-center gap-2.5 text-ink-3">
           <span aria-hidden className="h-px w-[18px] bg-ink-3" />
@@ -61,6 +62,6 @@ export function PagePlaceholder({
           ))}
         </ul>
       </nav>
-    </main>
+    </div>
   )
 }
