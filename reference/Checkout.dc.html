@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pola — Checkout</title>
+
+<link rel="stylesheet" href="./pola.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pl" style="min-height: 1350px; position: relative">
+<header class="hdr"><div class="wrap bar" style="gap: 24px">
+<a href="Main.dc.html" class="logo" aria-label="Pola home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#17150f"></rect><path d="M6 9h22v4.5a3.67 3.67 0 0 1-7.33 0 3.67 3.67 0 0 1-7.34 0 3.67 3.67 0 0 1-7.33 0z" fill="#d6402a"></path><path d="M13.33 9h7.34v4.5a3.67 3.67 0 0 1-7.34 0z" fill="#fffdf8"></path><path d="M9 20h16v7H9z" fill="none" stroke="#fffdf8" stroke-width="2" stroke-linejoin="round"></path></svg>pola</a>
+
+<ol class="row hide-m" style="list-style: none; margin: 0 auto; padding: 0; gap: 10px" aria-label="Checkout steps">
+<li class="row sm" style="gap: 8px; font-weight: 600"><span style="width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>Cart</li><li style="width: 40px; height: 1.5px; background: var(--ink)"></li>
+<li class="row sm" style="gap: 8px; font-weight: 700"><span style="width: 24px; height: 24px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 12px">2</span>Checkout</li><li style="width: 40px; height: 1.5px; background: var(--line-2)"></li>
+<li class="row sm t3" style="gap: 8px; font-weight: 600"><span style="width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-2); display: grid; place-items: center; font-size: 12px">3</span>Done</li></ol>
+<span class="row sm t2" style="gap: 8px"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4"></path></svg>Secure checkout</span>
+</div></header>
+
+<main>
+<sc-if value="{{placing}}" hint-placeholder-val="{{ true }}">
+<div class="wrap g-m1" style="display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 32px; padding-top: 32px; padding-bottom: 80px; align-items: start">
+<div class="col" style="gap: 18px">
+<a href="Cart.dc.html" class="row sm t2" style="gap: 6px; font-weight: 600"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Back to cart</a>
+
+<section class="card up a1" style="padding: 22px 24px">
+<div class="row sp"><h2 class="h2 row" style="gap: 12px"><span class="price" style="width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 15px">1</span>Delivery address</h2><button type="button" class="btn btn-t sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New address</button></div>
+<div class="g-m1" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px">
+<sc-for list="{{addrs}}" as="a" hint-placeholder-count="2"><button type="button" onClick="{{a.pick}}" aria-pressed="{{a.sel}}" class="col" style="gap: 4px; padding: 16px; border-radius: 14px; border: 1.5px solid {{a.bd}}; background: {{a.bg}}; text-align: left; cursor: pointer">
+<span class="row sp" style="width: 100%"><b class="row" style="gap: 8px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>{{a.label}}</b><span class="{{a.rd}}"></span></span>
+<span class="sm">{{a.name}} · {{a.phone}}</span><span class="sm t2">{{a.line}}</span></button></sc-for>
+</div>
+</section>
+
+<section class="card up a2" style="padding: 22px 24px">
+<h2 class="h2 row" style="gap: 12px"><span class="price" style="width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 15px">2</span>Delivery time</h2>
+<div class="col" style="gap: 10px; margin-top: 16px">
+<div class="row sm" style="gap: 8px; color: var(--green); font-weight: 700"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-9 0 10-3 16-9 16zM4 20l7-7"></path></svg>Pola Fresh · Gampaha Greens (2 items)</div>
+<div class="row wr" style="gap: 8px"><sc-for list="{{slots}}" as="s" hint-placeholder-count="4"><button type="button" onClick="{{s.pick}}" aria-pressed="{{s.sel}}" class="col" style="padding: 10px 14px; border-radius: 12px; border: 1.5px solid {{s.bd}}; background: {{s.bg}}; cursor: pointer; text-align: left; min-width: 132px; opacity: {{s.op}}"><b class="sm">{{s.day}}</b><span class="xs t2">{{s.time}}</span><span class="xs" style="color: {{s.noteC}}; font-weight: 600">{{s.note}}</span></button></sc-for></div>
+<hr class="rule" style="margin: 8px 0">
+<div class="row sm" style="gap: 8px; font-weight: 700"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 9.4L7.5 4.2M21 16V8l-9-5-9 5v8l9 5zM3.3 7L12 12l8.7-5M12 22V12"></path></svg>Everything else · 3 shops, one box</div>
+<div class="row wr" style="gap: 8px"><sc-for list="{{speeds}}" as="s" hint-placeholder-count="2"><button type="button" onClick="{{s.pick}}" aria-pressed="{{s.sel}}" class="row" style="gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid {{s.bd}}; background: {{s.bg}}; cursor: pointer; text-align: left; flex: 1; min-width: 240px"><span class="{{s.rd}}"></span><span class="col grow"><b class="sm">{{s.name}}</b><span class="xs t2">{{s.when}}</span></span><b class="sm">{{s.price}}</b></button></sc-for></div>
+</div>
+</section>
+
+<section class="card up a3" style="padding: 22px 24px">
+<h2 class="h2 row" style="gap: 12px"><span class="price" style="width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 15px">3</span>Payment</h2>
+<div class="col" style="gap: 10px; margin-top: 16px">
+<sc-for list="{{pays}}" as="p" hint-placeholder-count="4"><div style="border-radius: 14px; border: 1.5px solid {{p.bd}}; background: {{p.bg}}; overflow: hidden">
+<button type="button" onClick="{{p.pick}}" aria-pressed="{{p.sel}}" class="row" style="gap: 14px; width: 100%; padding: 14px 16px; border: 0; background: none; cursor: pointer; text-align: left"><span class="{{p.rd}}"></span><span class="col grow"><b class="sm">{{p.name}}</b><span class="xs t2">{{p.desc}}</span></span><span class="tag tg-n">{{p.tag}}</span></button>
+<sc-if value="{{p.isCard}}" hint-placeholder-val="{{ false }}"><div class="g-m1" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; padding: 0 16px 16px 48px; animation: pl-up .35s both"><label class="field"><span class="flabel">Card number</span><input class="inp" inputmode="numeric" placeholder="1234 5678 9012 3456" autocomplete="cc-number"></label><label class="field"><span class="flabel">Expiry</span><input class="inp" placeholder="MM / YY" autocomplete="cc-exp"></label><label class="field"><span class="flabel">CVC</span><input class="inp" inputmode="numeric" placeholder="123" autocomplete="cc-csc"></label></div></sc-if>
+<sc-if value="{{p.isLater}}" hint-placeholder-val="{{ false }}"><div class="row" style="gap: 8px; padding: 0 16px 16px 48px; animation: pl-up .35s both"><sc-for list="{{p.plan}}" as="x" hint-placeholder-count="3"><div class="col" style="flex: 1; padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line)"><span class="xs t3">{{x.when}}</span><b class="price" style="font-size: 17px">{{x.amt}}</b></div></sc-for></div></sc-if>
+</div></sc-for>
+</div>
+</section>
+</div>
+
+<aside class="card up a2" style="padding: 22px">
+<div class="row sp"><b class="h2">Your order</b><a href="Cart.dc.html" class="sm t2" style="text-decoration: underline">Edit</a></div>
+<div class="col" style="gap: 12px; margin-top: 16px"><sc-for list="{{lines}}" as="l" hint-placeholder-count="6"><div class="row" style="gap: 12px"><span class="ph" style="width: 48px; height: 48px; border-radius: 10px; flex: none; --tone: {{l.tone}}"><span style="position: absolute; top: -1px; right: -1px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center">{{l.q}}</span></span><div class="col grow" style="min-width: 0"><span class="sm" style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.name}}</span><span class="xs t3">{{l.vendor}}</span></div><span class="sm num" style="font-weight: 600">{{l.total}}</span></div></sc-for></div>
+<hr class="rule" style="margin: 18px 0 14px">
+<div class="col sm" style="gap: 9px"><div class="row sp"><span class="t2">Items</span><span class="num">Rs 14,440</span></div><div class="row sp"><span class="t2">Delivery</span><span class="num" style="color: {{shipC}}">{{shipLabel}}</span></div><sc-if value="{{hasCod}}" hint-placeholder-val="{{ false }}"><div class="row sp"><span class="t2">Cash handling</span><span class="num">Rs 0</span></div></sc-if></div>
+<hr class="rule" style="margin: 14px 0">
+<div class="row sp" style="align-items: baseline"><b>To pay {{payWhen}}</b><span class="price" style="font-size: 30px">{{total}}</span></div>
+<label class="row xs t2" style="gap: 8px; margin-top: 14px; align-items: flex-start"><button type="button" class="{{giftCls}}" role="checkbox" aria-checked="{{giftSel}}" aria-label="Send as a gift" onClick="{{toggleGift}}" style="margin-top: 1px"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></button><span>Send as a gift: hide prices on the packing slip and add a note</span></label>
+<button type="button" class="btn btn-r lg" style="width: 100%; margin-top: 18px" onClick="{{place}}"><sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><span style="width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.4); border-top-color: #fff; animation: pl-spin .8s linear infinite"></span>Placing order…</sc-if><sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">Place order · {{total}}</sc-if></button>
+<p class="xs t3" style="margin-top: 10px; text-align: center">By placing your order you agree to Pola’s terms. Each shop sells to you directly.</p>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div class="wrap col" style="align-items: center; text-align: center; gap: 16px; padding-top: 80px; padding-bottom: 100px">
+<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="#e2efe6"></circle><path d="M30 49l12 12 24-26" fill="none" stroke="#1f6a46" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray: 70; stroke-dashoffset: 70; animation: pl-draw .7s .15s var(--ease) forwards"></path></svg>
+<span class="mono t3">Order PL-26-41873</span>
+<h1 class="d2" style="animation: pl-up .6s .2s both">Thank you, Ruwani.<br>Four shops are packing your order.</h1>
+<p class="t2" style="max-width: 520px; font-size: 17px">Fresh items arrive tonight between 5 and 7 pm. The rest comes together in one box on Friday. We’ll text you at each step.</p>
+<div class="row" style="gap: 10px; margin-top: 8px"><a href="Orders.dc.html" class="btn btn-k lg"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4zM8 2v16M16 6v16"></path></svg>Track your order</a><a href="Main.dc.html" class="btn btn-o lg">Keep shopping</a></div>
+</div>
+</sc-if>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1350}}'>
+const V = {
+  pettah: ['Pettah Wholesale Co.', 'PW', '#9a5b06'], gampaha: ['Gampaha Greens', 'GG', '#1f6a46'], dimbula: ['Dimbula Leaf', 'DL', '#3f5a2a'], negombo: ['Negombo Catch', 'NC', '#2747a8'],
+  spice: ['Kandy Spice Co.', 'KS', '#b3361f'], kithul: ['Sinharaja Kithul', 'SK', '#5b3a1e'], nuwara: ['Nuwara Dairy', 'ND', '#3b6ea8'], loom: ['Galle Loom House', 'GL', '#5b4a8a'],
+  batik: ['Mirissa Batik', 'MB', '#c2410c'], leather: ['Kandy Leatherworks', 'KL', '#7c4a2a'], lotus: ['Lotus Skin Lab', 'LS', '#a8435f'], herbal: ['Herbal Ceylon', 'HC', '#4d7c0f'],
+  clay: ['Molagoda Clay', 'MC', '#9c4a22'], weave: ['Weligama Weave', 'WW', '#8a6d2f'], volt: ['Volt Lane', 'VL', '#17150f'], hometech: ['HomeTech LK', 'HT', '#475569'],
+  kumbuk: ['Little Kumbuk', 'LK', '#0f766e'], paws: ['Paws & Co.', 'PC', '#a16207'], fit: ['FitLanka', 'FL', '#be123c'], ink: ['Ink & Leaf', 'IL', '#334155']
+};
+const TONE = { fresh: '#dde6cf', grocery: '#eedfc2', fish: '#d5e0ea', fashion: '#e7dccf', beauty: '#f0dad6', home: '#e5dccb', tech: '#dbdad4', baby: '#d6e9e3', pets: '#ebe0c6', sport: '#efd8d0', books: '#dfe1e6' };
+const P = [
+  { id: 'onion', n: 'Big red onions', u: '1 kg', v: 'pettah', a: 'fresh', p: 420, w: 480, r: 4.6, c: 1284, cap: 'red onions in a jute sack' },
+  { id: 'rice', n: 'Keeri samba rice', u: '5 kg', v: 'pettah', a: 'grocery', p: 1690, r: 4.8, c: 2310, cap: 'keeri samba rice grains' },
+  { id: 'tea', n: 'Dimbula BOP black tea', u: '400 g', v: 'dimbula', a: 'grocery', p: 1150, w: 1290, r: 4.9, c: 864, cap: 'loose leaf ceylon tea' },
+  { id: 'kingcoco', n: 'King coconut, organic', u: '3 pack', v: 'gampaha', a: 'fresh', p: 450, r: 4.7, c: 512, cap: 'orange king coconuts' },
+  { id: 'seer', n: 'Seer fish, steaks', u: '500 g', v: 'negombo', a: 'fish', p: 2350, r: 4.5, c: 233, cap: 'seer fish steaks on ice' },
+  { id: 'banana', n: 'Ambul bananas', u: '1 kg', v: 'gampaha', a: 'fresh', p: 380, r: 4.6, c: 940, cap: 'bunch of ambul bananas' },
+  { id: 'curry', n: 'Roasted curry powder', u: '250 g', v: 'spice', a: 'grocery', p: 690, r: 4.9, c: 1702, cap: 'dark roasted curry powder' },
+  { id: 'kithul', n: 'Pure kithul treacle', u: '750 ml', v: 'kithul', a: 'grocery', p: 1480, w: 1650, r: 4.8, c: 421, cap: 'kithul treacle in glass bottle' },
+  { id: 'milk', n: 'Fresh full-cream milk', u: '1 L', v: 'nuwara', a: 'fresh', p: 520, r: 4.7, c: 655, cap: 'milk bottle' },
+  { id: 'carrot', n: 'Nuwara Eliya carrots', u: '500 g', v: 'gampaha', a: 'fresh', p: 290, w: 340, r: 4.5, c: 377, cap: 'fresh carrots with tops' },
+  { id: 'eggs', n: 'Free-range eggs', u: '10 pack', v: 'gampaha', a: 'fresh', p: 640, r: 4.8, c: 1033, cap: 'brown eggs in carton' },
+  { id: 'pineapple', n: 'Kurunegala pineapple', u: '1 pc', v: 'gampaha', a: 'fresh', p: 460, r: 4.4, c: 198, cap: 'whole pineapple' },
+  { id: 'dhal', n: 'Mysore dhal', u: '1 kg', v: 'pettah', a: 'grocery', p: 560, r: 4.7, c: 1490, cap: 'red lentils in bowl' },
+  { id: 'cocooil', n: 'Virgin coconut oil, cold pressed', u: '500 ml', v: 'gampaha', a: 'grocery', p: 1290, w: 1450, r: 4.8, c: 688, cap: 'coconut oil jar' },
+  { id: 'limes', n: 'Limes', u: '250 g', v: 'gampaha', a: 'fresh', p: 210, r: 4.3, c: 402, cap: 'green limes' },
+  { id: 'prawns', n: 'Lagoon prawns, cleaned', u: '500 g', v: 'negombo', a: 'fish', p: 2900, r: 4.6, c: 189, cap: 'raw prawns on ice' },
+  { id: 'cinnamon', n: 'Ceylon cinnamon quills, Alba', u: '100 g', v: 'spice', a: 'grocery', p: 980, w: 1100, r: 4.9, c: 811, cap: 'cinnamon quills tied with string' },
+  { id: 'kurakkan', n: 'Kurakkan flour', u: '1 kg', v: 'pettah', a: 'grocery', p: 640, r: 4.5, c: 233, cap: 'finger millet flour' },
+  { id: 'chilli', n: 'Chilli powder, extra hot', u: '250 g', v: 'spice', a: 'grocery', p: 540, r: 4.8, c: 1206, cap: 'red chilli powder' },
+  { id: 'pepper', n: 'Black pepper, whole', u: '200 g', v: 'spice', a: 'grocery', p: 1180, r: 4.9, c: 655, cap: 'black peppercorns' },
+  { id: 'cardamom', n: 'Green cardamom pods', u: '50 g', v: 'spice', a: 'grocery', p: 1350, w: 1500, r: 4.8, c: 402, cap: 'green cardamom pods' },
+  { id: 'giftbox', n: 'Spice gift box, 6 jars', u: 'Wooden box', v: 'spice', a: 'grocery', p: 4950, r: 4.9, c: 219, cap: 'wooden box of spice jars' },
+  { id: 'masala', n: 'Garam masala', u: '100 g', v: 'spice', a: 'grocery', p: 620, r: 4.7, c: 532, cap: 'garam masala blend' },
+  { id: 'turmeric', n: 'Turmeric powder', u: '250 g', v: 'spice', a: 'grocery', p: 590, w: 690, r: 4.8, c: 887, cap: 'turmeric powder' },
+  { id: 'spicetea', n: 'Ginger & spice tea blend', u: '20 bags', v: 'spice', a: 'grocery', p: 890, r: 4.6, c: 311, cap: 'spiced tea bags' },
+  { id: 'cloves', n: 'Cloves, hand-picked', u: '50 g', v: 'spice', a: 'grocery', p: 780, r: 4.8, c: 274, cap: 'whole cloves' },
+  { id: 'shirt', n: 'Handloom linen shirt', u: 'Sand · S–XXL', v: 'loom', a: 'fashion', p: 6900, w: 8500, r: 4.7, c: 318, cap: 'sand linen shirt on hanger' },
+  { id: 'dress', n: 'Batik wrap dress', u: 'Indigo · XS–XL', v: 'batik', a: 'fashion', p: 9450, r: 4.8, c: 142, cap: 'indigo batik wrap dress' },
+  { id: 'sandals', n: 'Hand-stitched leather sandals', u: 'Tan · 36–45', v: 'leather', a: 'fashion', p: 5200, r: 4.6, c: 207, cap: 'tan leather sandals' },
+  { id: 'serum', n: 'Gotu kola night serum', u: '30 ml', v: 'lotus', a: 'beauty', p: 3450, w: 3950, r: 4.8, c: 1288, cap: 'amber dropper serum bottle' },
+  { id: 'soap', n: 'Sandalwood bar soap', u: '3 × 100 g', v: 'herbal', a: 'beauty', p: 890, r: 4.6, c: 742, cap: 'sandalwood soap bars' },
+  { id: 'spf', n: 'Tinted sunscreen SPF 50', u: '50 ml', v: 'lotus', a: 'beauty', p: 2990, r: 4.7, c: 903, cap: 'sunscreen tube' },
+  { id: 'claypot', n: 'Clay curry pot, medium', u: '1.5 L', v: 'clay', a: 'home', p: 1850, r: 4.9, c: 266, cap: 'terracotta curry pot' },
+  { id: 'lamp', n: 'Rattan pendant lamp', u: '45 cm', v: 'weave', a: 'home', p: 7800, w: 9200, r: 4.7, c: 96, cap: 'woven rattan pendant lamp' },
+  { id: 'sheets', n: 'Cotton bedsheet set', u: 'Queen · 4 pc', v: 'loom', a: 'home', p: 8200, r: 4.5, c: 151, cap: 'white cotton bedsheets' },
+  { id: 'buds', n: 'Wireless earbuds, ANC', u: 'Black', v: 'volt', a: 'tech', p: 12900, w: 15500, r: 4.4, c: 588, cap: 'black wireless earbuds case' },
+  { id: 'power', n: 'Power bank 20,000 mAh', u: 'USB-C PD', v: 'volt', a: 'tech', p: 7450, r: 4.6, c: 1120, cap: 'slim power bank' },
+  { id: 'cooker', n: 'Rice cooker', u: '1.8 L', v: 'hometech', a: 'tech', p: 14900, w: 16900, r: 4.5, c: 476, cap: 'white rice cooker' },
+  { id: 'diapers', n: 'Baby diapers, size M', u: '64 pack', v: 'kumbuk', a: 'baby', p: 5680, r: 4.8, c: 2041, cap: 'diaper pack' },
+  { id: 'stacker', n: 'Wooden stacking rings', u: '12 m+', v: 'kumbuk', a: 'baby', p: 2400, r: 4.9, c: 133, cap: 'wooden stacking toy' },
+  { id: 'dogfood', n: 'Adult dog food, chicken', u: '3 kg', v: 'paws', a: 'pets', p: 4750, r: 4.6, c: 389, cap: 'bag of dry dog food' },
+  { id: 'yoga', n: 'Yoga mat 6 mm', u: 'Terracotta', v: 'fit', a: 'sport', p: 3900, w: 4600, r: 4.5, c: 274, cap: 'rolled terracotta yoga mat' }
+];
+const fmt = (n) => 'Rs ' + n.toLocaleString('en-US');
+function hdr(self) {
+  const st = self.state || {};
+  const cart = st.cart || {};
+  const n = 3 + Object.values(cart).reduce((s, q) => s + q, 0);
+  const AI = [
+    ['Groceries', ['Rice & grains', 'Spices & curry powders', 'Tea & coffee', 'Biscuits & snacks', 'Oils & ghee', 'Canned & instant', 'Beverages', 'Household cleaning'], 'Pantry restock: 2 for 1 on Kandy Spice Co. blends'],
+    ['Fresh', ['Vegetables', 'Fruits', 'Fish & seafood', 'Meat & poultry', 'Eggs & dairy', 'Bakery'], 'Order by 2 pm, at your door by 7 pm in Colombo'],
+    ['Fashion', ['Women', 'Men', 'Sarees & ethnic wear', 'Shoes', 'Bags', 'Watches & jewellery'], 'Handloom week: up to 25% off Galle Loom House'],
+    ['Beauty', ['Skincare', 'Makeup', 'Hair care', 'Fragrance', 'Herbal & Ayurveda', 'Men’s grooming'], 'Free gift over Rs 6,000 at Lotus Skin Lab'],
+    ['Home & Living', ['Kitchen & dining', 'Bedding & bath', 'Furniture', 'Décor', 'Lighting', 'Storage'], 'Clay, rattan and cane from village makers'],
+    ['Electronics', ['Phones', 'Laptops', 'Audio', 'TV & home', 'Kitchen appliances', 'Accessories'], 'Pay in 3 with no interest on orders over Rs 10,000'],
+    ['Baby & Kids', ['Diapers & wipes', 'Feeding', 'Toys', 'Kids’ clothing', 'Back to school'], 'Bulk diapers: subscribe and save 10%']
+  ];
+  const ma = st.ma ?? 0;
+  return {
+    cartN: n, badgeCls: 'badge' + (st.bump ? (st.bump % 2 ? ' bump' : ' bump2') : ''),
+    megaOpen: !!st.mega, toggleMega: () => self.setState({ mega: !st.mega }), closeMega: () => self.setState({ mega: false }),
+    megaBtnCls: st.mega ? 'on' : '', megaSel: st.mega ? 'true' : 'false',
+    megaAisles: AI.map(([l], i) => ({ label: l, bg: i === ma ? 'var(--sunken)' : 'transparent', fw: i === ma ? '700' : '500', pick: () => self.setState({ ma: i }) })),
+    megaCur: { title: AI[ma][0], subs: AI[ma][1].map((s) => ({ s })), promo: AI[ma][2] }
+  };
+}
+function card(self, p) {
+  const st = self.state || {};
+  const cart = st.cart || {};
+  const wish = st.wish || {};
+  const vd = V[p.v];
+  const q = cart[p.id] || 0;
+  const set = (v) => { const c = { ...cart }; if (v <= 0) delete c[p.id]; else c[p.id] = v; self.setState({ cart: c, bump: (st.bump || 0) + 1 }); };
+  return {
+    ...p, name: p.n, unit: p.u, vendor: vd[0], vini: vd[1], vdot: 'background: ' + vd[2], price: fmt(p.p), was: p.w ? fmt(p.w) : '', hasWas: !!p.w,
+    off: p.w ? Math.round((1 - p.p / p.w) * 100) + '% off' : '', rating: p.r.toFixed(1), reviews: p.c.toLocaleString('en-US'),
+    tone: TONE[p.a], q, inCart: q > 0, notInCart: q === 0,
+    add: () => set(q + 1), inc: () => set(q + 1), dec: () => set(q - 1),
+    wishCls: 'wish' + (wish[p.id] ? ' on' : ''), wishSel: wish[p.id] ? 'true' : 'false', toggleWish: () => self.setState({ wish: { ...wish, [p.id]: !wish[p.id] } })
+  };
+}
+const byId = (id) => P.find((p) => p.id === id);
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const A = [['Home', 'Ruwani Fernando', '077 314 5528', '42/3 Elvitigala Mawatha, Colombo 05'], ['Office', 'Ruwani Fernando', '077 314 5528', 'Level 6, 100 Bauddhaloka Mawatha, Colombo 04']];
+    const ai = st.a ?? 0;
+    const SL = [['Today', '5–7 pm', 'Fastest', true], ['Today', '7–9 pm', '', true], ['Tomorrow', '8–10 am', '', true], ['Tomorrow', '12–2 pm', 'Full', false]];
+    const si = st.s ?? 0;
+    const SP = [['Standard', 'Friday, 11 Dec', 0], ['Express', 'Tomorrow by 6 pm', 450]];
+    const sp = st.sp ?? 0;
+    const PM = [['card', 'Credit or debit card', 'Visa, Mastercard, Amex', 'Instant'], ['cod', 'Cash on delivery', 'Pay the rider in cash or by card', 'No fee'], ['later', 'Pola Pay Later', '3 payments, no interest', '0%'], ['bank', 'Bank transfer', 'We confirm within 2 hours', 'Slower']];
+    const pm = st.pm || 'card';
+    const ship = SP[sp][2];
+    const tot = 14440 + ship;
+    const third = Math.ceil(tot / 3);
+    const L = [['curry', 2], ['cinnamon', 1], ['shirt', 1], ['serum', 1], ['kingcoco', 1], ['eggs', 2]];
+    const phase = st.phase || 'form';
+    const box = (on) => ({ bd: on ? 'var(--ink)' : 'var(--line-2)', bg: on ? 'var(--paper)' : 'var(--surface)', rd: 'rd' + (on ? ' on' : ''), sel: on ? 'true' : 'false' });
+    return {
+      ...hdr(this),
+      placing: phase !== 'done', done: phase === 'done', busy: phase === 'busy', idle: phase === 'form',
+      addrs: A.map(([label, name, phone, line], i) => ({ label, name, phone, line, ...box(i === ai), pick: () => this.setState({ a: i }) })),
+      slots: SL.map(([day, time, note, ok], i) => ({ day, time, note: ok ? note : 'Full', noteC: ok ? 'var(--green)' : 'var(--ink-4)', op: ok ? 1 : 0.5, ...box(i === si), pick: () => { if (ok) this.setState({ s: i }); } })),
+      speeds: SP.map(([name, when, price], i) => ({ name, when, price: price ? fmt(price) : 'Free', ...box(i === sp), pick: () => this.setState({ sp: i }) })),
+      pays: PM.map(([id, name, desc, tag]) => ({ name, desc, tag, ...box(id === pm), isCard: id === pm && id === 'card', isLater: id === pm && id === 'later', plan: [['Today', fmt(tot - 2 * third)], ['10 Jan', fmt(third)], ['10 Feb', fmt(third)]].map(([when, amt]) => ({ when, amt })), pick: () => this.setState({ pm: id }) })),
+      lines: L.map(([id, q]) => { const p = byId(id); return { name: p.n, vendor: V[p.v][0], q, total: fmt(p.p * q), tone: TONE[p.a] }; }),
+      shipLabel: ship ? fmt(ship) : 'Free', shipC: ship ? 'var(--ink)' : 'var(--green)', hasCod: pm === 'cod',
+      payWhen: pm === 'later' ? 'today' : pm === 'cod' ? 'on delivery' : 'now', total: pm === 'later' ? fmt(tot - 2 * third) : fmt(tot),
+      giftCls: 'cb' + (st.gift ? ' on' : ''), giftSel: st.gift ? 'true' : 'false', toggleGift: () => this.setState({ gift: !st.gift }),
+      place: () => { if (phase !== 'form') return; this.setState({ phase: 'busy' }); setTimeout(() => this.setState({ phase: 'done' }), 1300); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

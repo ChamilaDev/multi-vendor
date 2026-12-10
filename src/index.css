@@ -1,0 +1,147 @@
+/* Pola — Tailwind CSS v4 + shadcn/ui theme. Copy to src/index.css.
+   Light only. Warm paper, ink, red for deals, green for fresh/delivery.
+   Bricolage Grotesque (display, prices) + Instrument Sans (UI) + JetBrains Mono (labels). */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --radius: 10px;
+
+  --paper: #f5f1e8;
+  --paper-2: #efe9dc;
+  --surface: #fffdf8;
+  --sunken: #f1ece1;
+  --hover: #ebe4d5;
+  --line: #e3dccd;
+  --line-2: #d3cab7;
+  --ink: #17150f;
+  --ink-2: #47423a;
+  --ink-3: #6e685c;
+  --ink-4: #a39b8b;
+
+  --red: #d6402a;      --red-hover: #bb3420;   --red-soft: #fbe7e1;
+  --green: #1f6a46;    --green-hover: #185638; --green-soft: #e2efe6;
+  --amber: #9a5b06;    --amber-soft: #fbefd2;
+  --blue: #2747a8;     --blue-soft: #e6ebf8;
+  --star: #c98a0b;
+
+  --shadow-pop: 0 30px 60px -24px rgb(23 21 15 / 0.35), 0 6px 14px rgb(23 21 15 / 0.06);
+
+  /* shadcn roles */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: var(--sunken);
+  --secondary-foreground: var(--ink);
+  --muted: var(--sunken);
+  --muted-foreground: var(--ink-3);
+  --accent: var(--hover);
+  --accent-foreground: var(--ink);
+  --destructive: var(--red);
+  --border: var(--line);
+  --input: var(--line-2);
+  --ring: var(--ink);
+}
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-red: var(--red);
+  --color-red-hover: var(--red-hover);
+  --color-red-soft: var(--red-soft);
+  --color-green: var(--green);
+  --color-green-hover: var(--green-hover);
+  --color-green-soft: var(--green-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-blue: var(--blue);
+  --color-blue-soft: var(--blue-soft);
+  --color-star: var(--star);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: 5px;    /* tags, checkbox */
+  --radius-md: 8px;    /* small buttons */
+  --radius-lg: 10px;   /* buttons, inputs */
+  --radius-xl: 14px;   /* product images */
+  --radius-2xl: 16px;  /* cards */
+  --radius-3xl: 24px;  /* hero panels, bands */
+
+  --shadow-pop: var(--shadow-pop);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-bump: bump 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  @keyframes marquee { to { transform: translateX(-100%); } }
+  @keyframes float { 50% { transform: translateY(-10px) rotate(var(--r, 0deg)); } }
+  @keyframes bump { 40% { transform: scale(1.35); } }
+}
+
+@layer base {
+  * { @apply border-line; }
+  body { @apply bg-paper font-sans text-ink antialiased; font-size: 15px; line-height: 1.5; }
+  h1, h2, h3, h4 { font-family: var(--font-display); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+}
+
+/* Type */
+@utility text-display { font-family: var(--font-display); font-size: clamp(46px, 5.6vw, 76px); line-height: 0.95; font-weight: 700; letter-spacing: -0.035em; }
+@utility text-d2 { font-family: var(--font-display); font-size: clamp(32px, 3.4vw, 44px); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; }
+@utility text-h1 { font-family: var(--font-display); font-size: 32px; line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; }
+@utility text-h2 { font-family: var(--font-display); font-size: 22px; line-height: 1.2; font-weight: 650; letter-spacing: -0.015em; }
+@utility text-h3 { font-family: var(--font-display); font-size: 17px; line-height: 1.3; font-weight: 600; }
+@utility price { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+@utility mono-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* Image placeholder: tone colour + faint dot grid (shown while loading or if missing) */
+@utility ph { background-color: var(--tone, #e9e2d2); background-image: radial-gradient(rgb(23 21 15 / 0.07) 1px, transparent 1.2px); background-size: 9px 9px; }
+
+/* Market-stall awning: stripes with a scalloped bottom edge. Set --c1 (stripe) and --c2. */
+@utility awning {
+  height: 14px;
+  background: repeating-linear-gradient(90deg, var(--c1, var(--red)) 0 18px, var(--c2, var(--surface)) 18px 36px);
+  mask: radial-gradient(circle at 9px 0, #000 9.5px, transparent 10px) 0 0 / 18px 14px repeat-x;
+}
+
+/* Receipt zig-zag edge (place under the summary card) */
+@utility receipt-edge { height: 14px; background: radial-gradient(circle at 7px 0, transparent 7px, var(--surface) 7.5px) 0 0 / 14px 14px repeat-x; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
