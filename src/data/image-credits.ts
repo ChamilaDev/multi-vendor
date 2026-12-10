@@ -1,10 +1,76 @@
 // Photo credits for every image in public/images (see IMAGES.md). Listed on /credits.
+// All photos are from Pexels, free to use under the Pexels License (https://www.pexels.com/license/).
 export interface ImageCredit {
   /** Path under public/, e.g. "/images/products/onion.jpg" */
   file: string
   photographer: string
-  source: 'Unsplash' | 'Pexels'
+  source: "Unsplash" | "Pexels"
   pageUrl: string
 }
 
-export const IMAGE_CREDITS: ImageCredit[] = []
+export const IMAGE_CREDITS: ImageCredit[] = [
+  { file: "/images/scenes/hero-produce-crate.jpg", photographer: "Tahir Xəlfəquliyev", source: "Pexels", pageUrl: "https://www.pexels.com/photo/33438410/" },
+  { file: "/images/scenes/fresh-farmer.jpg", photographer: "Raphhill .Jpg", source: "Pexels", pageUrl: "https://www.pexels.com/photo/37619689/" },
+  { file: "/images/scenes/fashion-handloom.jpg", photographer: "Pavel Danilyuk", source: "Pexels", pageUrl: "https://www.pexels.com/photo/7406137/" },
+  { file: "/images/scenes/beauty-ayurveda.jpg", photographer: "PNW Production", source: "Pexels", pageUrl: "https://www.pexels.com/photo/8490182/" },
+  { file: "/images/scenes/home-clay-cane.jpg", photographer: "Đậu Photograph", source: "Pexels", pageUrl: "https://www.pexels.com/photo/30947452/" },
+  { file: "/images/scenes/spice-promo.jpg", photographer: "Deepak Maurya", source: "Pexels", pageUrl: "https://www.pexels.com/photo/6808985/" },
+  { file: "/images/scenes/spice-mill-banner.jpg", photographer: "Moussa Idrissi", source: "Pexels", pageUrl: "https://www.pexels.com/photo/35185310/" },
+  { file: "/images/scenes/spice-roasting.jpg", photographer: "Engin Akyurt", source: "Pexels", pageUrl: "https://www.pexels.com/photo/1435909/" },
+  { file: "/images/scenes/weaver-loom.jpg", photographer: "kaboompics", source: "Pexels", pageUrl: "https://www.pexels.com/photo/6634704/" },
+  { file: "/images/products/shirt-worn.jpg", photographer: "Bùi Hoàng Long", source: "Pexels", pageUrl: "https://www.pexels.com/photo/17251247/" },
+  { file: "/images/products/shirt-weave.jpg", photographer: "Kate L", source: "Pexels", pageUrl: "https://www.pexels.com/photo/30618181/" },
+  { file: "/images/products/shirt-buttons.jpg", photographer: "Pavel Danilyuk", source: "Pexels", pageUrl: "https://www.pexels.com/photo/6461484/" },
+  { file: "/images/aisles/groceries.jpg", photographer: "RDNE Stock project", source: "Pexels", pageUrl: "https://www.pexels.com/photo/8580727/" },
+  { file: "/images/aisles/fresh.jpg", photographer: "Nanling Liu", source: "Pexels", pageUrl: "https://www.pexels.com/photo/31979013/" },
+  { file: "/images/aisles/fashion.jpg", photographer: "Batuhan Küçükdemir", source: "Pexels", pageUrl: "https://www.pexels.com/photo/30831628/" },
+  { file: "/images/aisles/beauty.jpg", photographer: "Daria Liudnaya", source: "Pexels", pageUrl: "https://www.pexels.com/photo/8167117/" },
+  { file: "/images/aisles/home-living.jpg", photographer: "cottonbro studio", source: "Pexels", pageUrl: "https://www.pexels.com/photo/9707245/" },
+  { file: "/images/aisles/electronics.jpg", photographer: "Eren Li", source: "Pexels", pageUrl: "https://www.pexels.com/photo/7241444/" },
+  { file: "/images/aisles/baby-kids.jpg", photographer: "kaboompics", source: "Pexels", pageUrl: "https://www.pexels.com/photo/7269619/" },
+  { file: "/images/aisles/pharmacy.jpg", photographer: "ready made", source: "Pexels", pageUrl: "https://www.pexels.com/photo/3850790/" },
+  { file: "/images/aisles/pets.jpg", photographer: "MART PRODUCTION", source: "Pexels", pageUrl: "https://www.pexels.com/photo/8434725/" },
+  { file: "/images/aisles/sports.jpg", photographer: "Mahafuzur Rahman", source: "Pexels", pageUrl: "https://www.pexels.com/photo/9420724/" },
+  { file: "/images/aisles/books.jpg", photographer: "Fatma K.duman", source: "Pexels", pageUrl: "https://www.pexels.com/photo/13436727/" },
+  { file: "/images/aisles/seafood.jpg", photographer: "Kindel Media", source: "Pexels", pageUrl: "https://www.pexels.com/photo/8826315/" },
+  { file: "/images/products/onion.jpg", photographer: "Furkan EROĞLU", source: "Pexels", pageUrl: "https://www.pexels.com/photo/16583940/" },
+  { file: "/images/products/rice.jpg", photographer: "PNW Production", source: "Pexels", pageUrl: "https://www.pexels.com/photo/8251401/" },
+  { file: "/images/products/tea.jpg", photographer: "Tima Miroshnichenko", source: "Pexels", pageUrl: "https://www.pexels.com/photo/6545351/" },
+  { file: "/images/products/kingcoco.jpg", photographer: "NipananLifestyle.com", source: "Pexels", pageUrl: "https://www.pexels.com/photo/1424457/" },
+  { file: "/images/products/seer.jpg", photographer: "Valerie de Limoges", source: "Pexels", pageUrl: "https://www.pexels.com/photo/3029526/" },
+  { file: "/images/products/banana.jpg", photographer: "Luis Quintero", source: "Pexels", pageUrl: "https://www.pexels.com/photo/2238316/" },
+  { file: "/images/products/curry.jpg", photographer: "Elang Gumilang", source: "Pexels", pageUrl: "https://www.pexels.com/photo/11448189/" },
+  { file: "/images/products/kithul.jpg", photographer: "Rasa Kasparaviciene", source: "Pexels", pageUrl: "https://www.pexels.com/photo/8616966/" },
+  { file: "/images/products/milk.jpg", photographer: "Charlotte May", source: "Pexels", pageUrl: "https://www.pexels.com/photo/5946755/" },
+  { file: "/images/products/carrot.jpg", photographer: "Dziana Hasanbekava", source: "Pexels", pageUrl: "https://www.pexels.com/photo/6740693/" },
+  { file: "/images/products/eggs.jpg", photographer: "Leeloo The First", source: "Pexels", pageUrl: "https://www.pexels.com/photo/6495847/" },
+  { file: "/images/products/pineapple.jpg", photographer: "Any Lane", source: "Pexels", pageUrl: "https://www.pexels.com/photo/5946098/" },
+  { file: "/images/products/dhal.jpg", photographer: "MART PRODUCTION", source: "Pexels", pageUrl: "https://www.pexels.com/photo/8108209/" },
+  { file: "/images/products/cocooil.jpg", photographer: "Daniela Elena Tentis", source: "Pexels", pageUrl: "https://www.pexels.com/photo/725998/" },
+  { file: "/images/products/limes.jpg", photographer: "Lars H Knudsen", source: "Pexels", pageUrl: "https://www.pexels.com/photo/4590488/" },
+  { file: "/images/products/prawns.jpg", photographer: "Mark Stebnicki", source: "Pexels", pageUrl: "https://www.pexels.com/photo/2714384/" },
+  { file: "/images/products/cinnamon.jpg", photographer: "Rita Lakewood", source: "Pexels", pageUrl: "https://www.pexels.com/photo/10369972/" },
+  { file: "/images/products/kurakkan.jpg", photographer: "Eva Bronzini", source: "Pexels", pageUrl: "https://www.pexels.com/photo/7236111/" },
+  { file: "/images/products/chilli.jpg", photographer: "Bonaventure Fernandez", source: "Pexels", pageUrl: "https://www.pexels.com/photo/33440714/" },
+  { file: "/images/products/pepper.jpg", photographer: "Victoria Bowers", source: "Pexels", pageUrl: "https://www.pexels.com/photo/10487732/" },
+  { file: "/images/products/cardamom.jpg", photographer: "Victoria Bowers", source: "Pexels", pageUrl: "https://www.pexels.com/photo/10487768/" },
+  { file: "/images/products/giftbox.jpg", photographer: "Joel Camelot", source: "Pexels", pageUrl: "https://www.pexels.com/photo/32281706/" },
+  { file: "/images/products/masala.jpg", photographer: "Marta Branco", source: "Pexels", pageUrl: "https://www.pexels.com/photo/1340116/" },
+  { file: "/images/products/turmeric.jpg", photographer: "Karl Solano", source: "Pexels", pageUrl: "https://www.pexels.com/photo/6220707/" },
+  { file: "/images/products/spicetea.jpg", photographer: "Cup of Couple", source: "Pexels", pageUrl: "https://www.pexels.com/photo/6962415/" },
+  { file: "/images/products/cloves.jpg", photographer: "Irina P", source: "Pexels", pageUrl: "https://www.pexels.com/photo/12142752/" },
+  { file: "/images/products/shirt.jpg", photographer: "dayong tien", source: "Pexels", pageUrl: "https://www.pexels.com/photo/22441291/" },
+  { file: "/images/products/dress.jpg", photographer: "Vero Lova", source: "Pexels", pageUrl: "https://www.pexels.com/photo/38571604/" },
+  { file: "/images/products/sandals.jpg", photographer: "José Martin Segura Benites", source: "Pexels", pageUrl: "https://www.pexels.com/photo/26965818/" },
+  { file: "/images/products/serum.jpg", photographer: "Alesia Kozik", source: "Pexels", pageUrl: "https://www.pexels.com/photo/7795849/" },
+  { file: "/images/products/soap.jpg", photographer: "Amira Adreicikaite", source: "Pexels", pageUrl: "https://www.pexels.com/photo/16263605/" },
+  { file: "/images/products/spf.jpg", photographer: "Cup of Couple", source: "Pexels", pageUrl: "https://www.pexels.com/photo/8015462/" },
+  { file: "/images/products/claypot.jpg", photographer: "Swapnil Nawathale", source: "Pexels", pageUrl: "https://www.pexels.com/photo/17091890/" },
+  { file: "/images/products/lamp.jpg", photographer: "kaboompics", source: "Pexels", pageUrl: "https://www.pexels.com/photo/6134899/" },
+  { file: "/images/products/sheets.jpg", photographer: "juan pinales", source: "Pexels", pageUrl: "https://www.pexels.com/photo/31902663/" },
+  { file: "/images/products/buds.jpg", photographer: "Lorencius Stefanus", source: "Pexels", pageUrl: "https://www.pexels.com/photo/7417547/" },
+  { file: "/images/products/power.jpg", photographer: "kaboompics", source: "Pexels", pageUrl: "https://www.pexels.com/photo/5208772/" },
+  { file: "/images/products/stacker.jpg", photographer: "Marina Abrosimova", source: "Pexels", pageUrl: "https://www.pexels.com/photo/9271758/" },
+  { file: "/images/products/dogfood.jpg", photographer: "cottonbro studio", source: "Pexels", pageUrl: "https://www.pexels.com/photo/6568942/" },
+  { file: "/images/products/yoga.jpg", photographer: "Yan Krukau", source: "Pexels", pageUrl: "https://www.pexels.com/photo/8437013/" },
+]
